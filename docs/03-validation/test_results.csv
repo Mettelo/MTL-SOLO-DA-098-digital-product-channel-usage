@@ -1,0 +1,6 @@
+test_id,check,expected,actual,status,evidence,action
+T1,"365 unique dates per access; expected 1,460 rows including control.","Pass","","NOT_RUN","",""
+T2,"All agent=user, project=en.wikipedia.org and granularity=daily; validate returned project label.","Pass","","NOT_RUN","",""
+T3,"No duplication of all-access in totals; flag control variance.","Pass","","NOT_RUN","",""
+T4,"Monthly shares sum to one subject to rounding; January MoM null.","Pass","","NOT_RUN","",""
+T5,"Five day or month checks; no unique-user or causality claim.","Pass","","NOT_RUN","",""
