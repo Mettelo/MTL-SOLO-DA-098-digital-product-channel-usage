@@ -1,5 +1,5 @@
 filename,source_url,retrieved_date,source_version,bytes,row_count,sha256,licence,transformation,notes
-"desktop.json","https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/desktop/user/daily/20250101/20251231","","","","","","","",""
-"mobile-web.json","https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-web/user/daily/20250101/20251231","","","","","","","",""
-"mobile-app.json","https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-app/user/daily/20250101/20251231","","","","","","","",""
-"all-access.json","https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/all-access/user/daily/20250101/20251231","","","","","","","",""
+"desktop.json","https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/desktop/user/daily/2025010100/2025123100","","","","","","","",""
+"mobile-web.json","https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-web/user/daily/2025010100/2025123100","","","","","","","",""
+"mobile-app.json","https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-app/user/daily/2025010100/2025123100","","","","","","","",""
+"all-access.json","https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/all-access/user/daily/2025010100/2025123100","","","","","","","",""
