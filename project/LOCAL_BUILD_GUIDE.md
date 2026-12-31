@@ -1,18 +1,13 @@
-# Local build guide
+# Working approach
 
-## Choose your workflow
+You may use any suitable analytical or reporting tools, including Excel, Power BI, Tableau, SQL, Python, R, Google Sheets, or a combination. A dashboard is not mandatory if an analytical report communicates the required evidence clearly. No specific language, software licence, dashboard layout or file format is prescribed. The submitted analytical work must be editable or reproducible with the chosen tools; a screenshot alone is not sufficient.
 
-- Excel: Data > Get Data > From Text/CSV, JSON or Workbook. For semicolon CSV set delimiter; for JSON expand list/record in Power Query. Save original data separately and add calculated columns/pivots on new sheets. LibreOffice works for CSV; use Python to flatten JSON if needed.
-- Python: install Python 3, then optionally `python -m pip install pandas openpyxl matplotlib`. Place your notebook/script in analysis/ and use relative paths. Export CSV with headers and without row index. No cloud credential needed.
-- SQL: import a clean CSV into a local engine (DuckDB/SQLite); retain import steps, SQL file and exported results.
+The [project brief](PROJECT_BRIEF.md) specifies the problem; the [data guide](../data/DOWNLOAD_GUIDE.md) identifies source files and access routes. Prepare the data at the scope and grain in the brief, document decisions and validate the critical measures against the source. Choose how to implement the analysis and communicate the results.
 
-## Exact project workflow
-1. Download all four JSON files. Excel Power Query: Get Data > From JSON > items > To Table > expand access, timestamp, views; retain project/agent/granularity in quality staging, convert timestamp first eight digits YYYYMMDD to date.
-2. Append four tables, group by date/access then pivot access; derive channel_total and difference. Do not fill missing day with zero. Group verified data by YYYY-MM and derive channel shares from sum counts.
-3. Weekday: use WEEKDAY(date,2)<=5; average daily counts by channel and day_type. Calculate annual channel share from sums, not average of monthly ratios.
+## Project-specific requirements
+1. Construct the daily channel series and reconcile the sum of three access channels against all-access; quantify discrepancies instead of hiding them.
+2. Compare monthly and annual view totals, channel shares and month-on-month changes. Identify which channel accounts for the largest share and where changes are visible.
+3. Identify peak months and compare mean daily traffic on weekdays and weekends by channel. Use date denominators rather than raw weekday/weekend totals alone.
+4. Recommend one channel for discovery, with usage evidence, two research questions and an appropriate future user-experience metric that the current dataset cannot measure.
 
-**Scope**: English Wikipedia, daily user pageviews Jan–Dec 2025, desktop/mobile-web/mobile-app; all-access control; pageviews not people, retention or conversions.
-
-**Illustrative calculation:** Desktop 40, mobile web 50, app 10 = 100 views; mobile share 60%, not 60% of distinct users.
-
-**Output contract:** [analysis specification](ANALYSIS_SPECIFICATION.md) and [deliverables](DELIVERABLES.md). Export exact required CSVs, not just screenshots. Record excluded rows, preserve source and rerun workflow.
+Use the [deliverable requirements](DELIVERABLES.md) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) to verify your work before submission. The repository folders and templates are optional organisational aids.

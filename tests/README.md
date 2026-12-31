@@ -1,15 +1,8 @@
-# Tests
+# Analytical validation
 
-Run structural check with `python scripts/check_inputs.py` from repo root. It is not a substitute for analytical validation. Perform and record:
+- Four comparable daily series cover the requested 365 dates, or missing dates are explicitly reported; only the specified project/agent/access values are used.
+- All-access is not added to channel totals. Daily reconciliation and its discrepancies are traceable; three channel shares sum to 100% where usable.
+- Monthly and annual totals reconcile, month-on-month changes use valid prior periods, and weekday/weekend averages use the correct day counts.
+- The recommendation is supported by pageview evidence and proposes further research; pageviews are not misrepresented as distinct people or user experience outcomes.
 
-T1 — 365 unique dates per access; expected 1,460 rows including control.
-
-T2 — All agent=user, project=en.wikipedia.org and granularity=daily; validate returned project label.
-
-T3 — No duplication of all-access in totals; flag control variance.
-
-T4 — Monthly shares sum to one subject to rounding; January MoM null.
-
-T5 — Five day or month checks; no unique-user or causality claim.
-
-Record five independent source spot checks and document any discrepancy before submission.
+Use checks appropriate to your tool; the optional input-check script confirms structural access only, not analytical correctness. Record sufficient representative checks, reconcile critical metrics and disclose unresolved issues.

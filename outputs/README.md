@@ -1,3 +1,3 @@
-# Outputs
+# Decision product and recommendation (optional folder)
 
-Follow [exact output contract](../project/DELIVERABLES.md). Required: summary.csv (`month,desktop_views,mobile_web_views,mobile_app_views,total_views,mobile_share,desktop_share,mobile_web_share,mobile_app_share,mom_total_change`), `outputs/daily_reconciliation.csv`, `outputs/weekday_weekend.csv`, `outputs/annual_channel_share.csv`, data_quality.csv, quality_log.csv, report.pdf or report.md. Three charts: Monthly recorded pageviews by access channel; Monthly channel shares (100% stack, excluding all-access); Weekday vs weekend mean daily views by channel. Supporting CSVs have exact schemas and coverage; no empty placeholder result tables except genuinely zero exceptions.
+Place your stakeholder-facing dashboard/report/presentation and recommendation here, or link to their accessible location. Provide reviewable evidence and exports as necessary. Follow [deliverables](../project/DELIVERABLES.md); the optional template files illustrate possible evidence tables, not mandatory separate exports.

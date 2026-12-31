@@ -1,9 +1,3 @@
-# Source manifest template
+# Source provenance (optional template)
 
-Complete ../source_manifest.csv with actual retrieval date, source version, file size/row count, SHA256 where possible, rights and steps to derive the working file.
-
-Source: https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/
-
-Attribution: Wikimedia aggregate pageview data; consult dataset/API rights and credit Wikimedia. https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use; no article text or user data.
-
-SOURCE ROUTE IDENTIFIED — original payload has not been downloaded or opened in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
+Record the source name, file or query, source/version date, retrieval date, coverage and licence/attribution, plus relevant fields and any preparation or exclusion decisions. The reviewer must be able to locate the same approved input. You may record this in your working analysis, delivery README or source_manifest.csv. File hashes or source-cell references are useful where relevant, but no duplicate manifest files are required.
