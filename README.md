@@ -17,12 +17,14 @@ Compare English Wikipedia pageview usage across the three access channels in 202
 
 **Data availability:** The official source is identified; the exact downloaded payload is still pending validation by Mettelo. Use the approved data pack once available or the specified official download if accessible. If neither opens, report the issue before starting.
 
+**How to save the file:** Right-click the exact API link below and choose **Save link as…** (Edge/Chrome on Windows); save with the listed filename. A JSON response opening as text is expected. If the browser will not save the response correctly, use the [file-download commands](data/DOWNLOAD_GUIDE.md#save-the-exact-files-on-windows).
+
 | Save as | Download / source |
 |---|---|
-| `desktop.json` | [Open/download](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/desktop/user/daily/2025010100/2025123100) |
-| `mobile-web.json` | [Open/download](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-web/user/daily/2025010100/2025123100) |
-| `mobile-app.json` | [Open/download](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-app/user/daily/2025010100/2025123100) |
-| `all-access.json` | [Open/download](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/all-access/user/daily/2025010100/2025123100) |
+| `desktop.json` | [Save file / open](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/desktop/user/daily/2025010100/2025123100) |
+| `mobile-web.json` | [Save file / open](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-web/user/daily/2025010100/2025123100) |
+| `mobile-app.json` | [Save file / open](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-app/user/daily/2025010100/2025123100) |
+| `all-access.json` | [Save file / open](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/all-access/user/daily/2025010100/2025123100) |
 
 Download four JSON responses and retain the `items` records with timestamp, access, project, agent, granularity and views. The query requests user pageviews for English Wikipedia on each day of 2025. Use the first three access series to calculate total and the all-access response as a check. Save the responses as the filenames shown; if the browser displays JSON, save it as JSON, not HTML.
 

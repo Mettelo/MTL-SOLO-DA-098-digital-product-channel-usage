@@ -4,10 +4,10 @@
 
 | Local filename | Official source |
 |---|---|
-| `desktop.json` | [Open/download](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/desktop/user/daily/2025010100/2025123100) |
-| `mobile-web.json` | [Open/download](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-web/user/daily/2025010100/2025123100) |
-| `mobile-app.json` | [Open/download](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-app/user/daily/2025010100/2025123100) |
-| `all-access.json` | [Open/download](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/all-access/user/daily/2025010100/2025123100) |
+| `desktop.json` | [Save file / open](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/desktop/user/daily/2025010100/2025123100) |
+| `mobile-web.json` | [Save file / open](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-web/user/daily/2025010100/2025123100) |
+| `mobile-app.json` | [Save file / open](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-app/user/daily/2025010100/2025123100) |
+| `all-access.json` | [Save file / open](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/all-access/user/daily/2025010100/2025123100) |
 
 **Publisher page:** [Source and documentation](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/)
 
@@ -30,3 +30,17 @@ Download four JSON responses and retain the `items` records with timestamp, acce
 If Mettelo publishes an approved pack, use that fixed version. If the official route fails and no pack is available, report the project ID, filename and error before beginning. Do not use an unrelated dataset.
 
 Open the file to confirm it contains the expected fields and scope rather than an error page. Record source/version, retrieval date, relevant field mapping and limitations in the analysis or accompanying documentation. Preserve original inputs; do not commit sensitive or restricted files. Use any suitable tool.
+
+## Save the exact files on Windows
+
+These official API endpoints return data, not a download page; the publisher controls whether the browser displays or saves it. Right-click the link and choose **Save link as…**, keeping its specified extension. Do not save a rendered HTML page or a sign-in/error response. If that fails, open Windows PowerShell in the desired local folder and paste the commands below. These use Windows curl.exe to save the publisher's response to the exact filename; no external data is uploaded. Enter your real contact email when prompted; it is used only in the API request User-Agent.
+
+```powershell
+$contact = Read-Host 'Your contact email'
+curl.exe --fail --location --user-agent "MetteloDatasetDownload/1.0 ($contact)" --output 'desktop.json' 'https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/desktop/user/daily/2025010100/2025123100'
+curl.exe --fail --location --user-agent "MetteloDatasetDownload/1.0 ($contact)" --output 'mobile-web.json' 'https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-web/user/daily/2025010100/2025123100'
+curl.exe --fail --location --user-agent "MetteloDatasetDownload/1.0 ($contact)" --output 'mobile-app.json' 'https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/mobile-app/user/daily/2025010100/2025123100'
+curl.exe --fail --location --user-agent "MetteloDatasetDownload/1.0 ($contact)" --output 'all-access.json' 'https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia.org/all-access/user/daily/2025010100/2025123100'
+```
+
+Check that each command succeeded, open the file and verify the required fields and scope. If the publisher rejects the request, follow the official fallback or request the Mettelo approved data pack. Do not repeatedly retry blocked access. Actual file import remains pending validation.
