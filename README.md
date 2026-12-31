@@ -2,17 +2,17 @@
 
 **Project:** MTL-SOLO-DA-098 · **Solo** · Product · digital product analyst · **Level:** beginner–intermediate · **Estimated effort:** 6–8 hours
 
-## 1. The case study
+## 1. The problem you will solve
+You are a solo analyst reporting to the **Digital Product Manager** in a simulated commission using real published data.
 
-You are the analyst commissioned by the **Digital Product Manager**. A digital product team must decide which access experience deserves optimisation resources by understanding how recorded pageviews vary across desktop, mobile web and mobile app.
+A digital product manager has resources for one channel discovery sprint. Daily pageview traffic alone cannot reveal user satisfaction, but can identify which access experience has the largest recorded usage and when usage shifts. Compare desktop, mobile web and mobile app over a fixed year and reconcile the combined counts before using them.
 
-**Business decision:** Recommend a channel and specific periods for user-experience investigation backed by usage trends.
-
-This is a simulated business commission using real public data, not a claim of work commissioned by the data publisher. One participant owns all stages; no team, paid cloud service or advanced machine learning is required.
+**Decision and success outcome:** Choose the highest annual verified channel share as the primary discovery candidate; note a materially changing or smaller channel if evidence justifies alternative. Identify top three months by total volume and weekday/weekend pattern; recommend two research questions and measurable future UX KPI (e.g. task completion, not derived from current pageviews).
 
 **Scope:** English Wikipedia, daily user pageviews Jan–Dec 2025, desktop/mobile-web/mobile-app; all-access control; pageviews not people, retention or conversions.
 
-## 2. Get the data first
+## 2. Get your data before analysis
+
 
 ## Exact input files
 
@@ -38,72 +38,74 @@ Click each direct URL. Save displayed JSON as the listed filename using Ctrl+S (
 **Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — original payload has not been downloaded or opened in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
 
 
-Read [download guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md) before importing. If the file is unavailable, follow the fallback above and contact Mettelo only if both routes fail; do not invent the dataset. Raw data goes in `data/raw/`. 
 
-## 3. Questions to answer
 
-Q1 — Which access channel represents most recorded views?
+Follow [exact download and access guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md). Open approved files, inspect five source rows/cells, record provenance and source fields, then start analysis. Do not use an unapproved substitute. 
 
-Q2 — How do channel shares shift over the year?
+## 3. Business questions
+Q1. Which channel has the highest annual share of recorded views?
 
-Q3 — Which months or weekdays differ?
+Q2. How do three separate monthly channel shares shift?
 
-Q4 — Does sum of channels reconcile with all-access?
+Q3. Which three months have largest total views and how do weekdays/weekends differ?
 
-Q5 — What user-experience investigation should be prioritised?
+Q4. How many dates reconcile exactly to all-access and what is unmatched volume?
 
-## 4. How to complete the project
+Q5. Which access channel should be researched first and how would future UX be measured?
 
-1. Expand JSON items, convert timestamp to date, validate four sets of 365 dates and non-negative counts.
-2. Join channel totals to all-access daily control; record any differences rather than forcing values.
-3. Aggregate by calendar month and channel; divide sum of channel views by sum of three channel views; compute month-on-month change with Jan null.
-4. Compare weekday vs weekend average daily volume, seasonal peaks and channel contribution.
-5. Recommend focus channel and research questions; distinguish traffic volume from unique users and impact.
+## 4. How to complete it
+1. Download all four JSON files. Excel Power Query: Get Data > From JSON > items > To Table > expand access, timestamp, views; retain project/agent/granularity in quality staging, convert timestamp first eight digits YYYYMMDD to date.
+2. Append four tables, group by date/access then pivot access; derive channel_total and difference. Do not fill missing day with zero. Group verified data by YYYY-MM and derive channel shares from sum counts.
+3. Weekday: use WEEKDAY(date,2)<=5; average daily counts by channel and day_type. Calculate annual channel share from sums, not average of monthly ratios.
 
-**Illustrative calculation (fictional numbers):** Desktop 40, mobile web 50, app 10 = 100 views; mobile share 60%, not 60% of distinct users.
+Illustrative example (fictional numbers): Desktop 40, mobile web 50, app 10 = 100 views; mobile share 60%, not 60% of distinct users.
 
-Recommended tools: Excel/LibreOffice for small CSVs, Power Query for JSON and workbooks, or Python/pandas or SQL. Choose one reproducible workflow; Power BI is optional for visuals, not a requirement.
+Tools: Excel/Power Query, Python or SQL; one reproducible approach is sufficient. Power BI optional. [Detailed analysis/output specification](project/ANALYSIS_SPECIFICATION.md) and [local build guide](project/LOCAL_BUILD_GUIDE.md).
 
 ## 5. Deliverables
-
-| ID | Deliverable and exact submission location | Minimum acceptance |
+| ID | Required files | Specific acceptance evidence |
 |---|---|---|
-| D1 | `docs/01-discovery/analysis_plan.md` + completed `data/source_manifest.csv` | Decision, Q1–Q5, scope, source URLs, actual download date and version, row counts, exclusions and data limitations. |
-| D2 | `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql` plus import/run instructions; `data/processed/clean_data.csv` | Repeatable source-to-clean-to-output workflow; cleaned grain: one date × access channel; fields as specified below. |
-| D3 | `outputs/summary.csv` + `outputs/report.pdf` (or `report.md`) + editable analysis file | All Q1–Q5 answered with correct values, counts, denominators; three relevant visuals: Monthly stacked shares, daily view trends, weekday/weekend comparison. |
-| D4 | `docs/03-validation/test_results.csv` + `outputs/quality_log.csv` | T1–T5 passed or exception justified; at least five traced source checks; corrections/exclusions logged. |
-| D5 | `outputs/recommendations.md` | 2–3 decision-ready actions, each with evidence, owner, timeframe, follow-up KPI and limitation. |
-| D6 | `submission/FINAL_SUBMISSION.md` | Link to own repo/workspace; run instructions, file links, source credit and self-assessment; no raw restricted files. |
+| D1 | `docs/01-discovery/requirements.md`, `data/metadata/SOURCE_MANIFEST.md`, `data/source_manifest.csv` | Stakeholder, decision, Q1–Q5, scope/field mapping; filenames, source/version, retrieval date, size/hash, row counts, five source checks and licence/portal access. |
+| D2 | Editable `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql`; `data/processed/clean_data.csv`; `docs/02-implementation/method_log.md` | Reproducible from approved source, grain one date × access channel; all filters/formulas/exclusion logic documented. |
+| D3 | `outputs/summary.csv`, `outputs/daily_reconciliation.csv`, `outputs/weekday_weekend.csv`, `outputs/annual_channel_share.csv`, `outputs/data_quality.csv`, `outputs/quality_log.csv`, `outputs/report.pdf` or `outputs/report.md` | Exactly specified headers/rows and all five questions answered quantitatively. Three required visuals (below) and source/period/units/denominators labelled. |
+| D4 | `docs/03-validation/test_results.csv`, `docs/03-validation/source_spot_checks.csv` | T1–T5 expected, actual, evidence, pass/fail/blocked and disposition; ≥5 independent checks, no unresolved material issue. |
+| D5 | `docs/04-handover/recommendation.md` | Apply stated prioritisation rule; actual value, comparator, linked evidence, owner, next step, due date or timeframe, follow-up metric and limitation for each proposed review. |
+| D6 | `submission/FINAL_SUBMISSION.md`, `CONTRIBUTIONS.md` | Assigned delivery repository under Mettelo, exact final commit SHA/tag, artifact links, source/AI disclosure and repeatability instructions. |
 
-Clean CSV columns: `date,access,views`.
+### Exact CSV outputs
 
-Summary CSV columns: `month,desktop_views,mobile_web_views,mobile_app_views,total_views,mobile_share,desktop_share,mobile_app_share,mom_total_change`.
+| Path | Columns in order | Grain/required coverage |
+|---|---|---|
+| `data/processed/clean_data.csv` | `date,access,views` | one date × access channel |
+| `outputs/summary.csv` | `month,desktop_views,mobile_web_views,mobile_app_views,total_views,mobile_share,desktop_share,mobile_web_share,mobile_app_share,mom_total_change` | 12 months |
+| `outputs/daily_reconciliation.csv` | `date,desktop_views,mobile_web_views,mobile_app_views,channel_total,all_access_views,difference,match_flag` | 365 rows; exact integer comparison; discrepancy explained, not overwritten. |
+| `outputs/weekday_weekend.csv` | `access,day_type,days,total_views,mean_daily_views` | 6 rows (3 channels × weekday/weekend), 261 weekdays and 104 weekend days for 2025. |
+| `outputs/annual_channel_share.csv` | `access,annual_views,annual_total,share,rank` | Exactly three channel rows, no all-access double count. |
+| `outputs/data_quality.csv` | `check_id,input_count,retained_count,excluded_count,missing_count,reason,unit` | One row per meaningful filter or quality check; don't add overlapping counts. |
+| `outputs/quality_log.csv` | `check_id,issue,affected_rows,action,evidence` | One row per material issue or empty header if none. |
+| `docs/03-validation/source_spot_checks.csv` | `check_id,source_file,source_locator,metric,expected,actual,status,evidence` | At least five independent checks. |
 
-Quality log columns: `check_id,issue,affected_rows,action,evidence`.
+Use blank CSV cells for not available, not zero. Record units: percentages as proportions unless header says pct/pp; `*_pp` is percentage-point number, `*_pct` is percentage number. Do not round before calculation; display in suitable units, with rounding noted.
 
+### Decision pack
+- One-page decision summary, followed by methods, data quality and limitations (2–4 pages total or equivalent Markdown).
+- Chart 1: Monthly recorded pageviews by access channel.
+- Chart 2: Monthly channel shares (100% stack, excluding all-access).
+- Chart 3: Weekday vs weekend mean daily views by channel.
+- Each conclusion links to a relevant table/chart and numerical result, with scope/denominator.
+- Provide editable source, not screenshot-only. Supporting tables must be exports of the analysis or traceable calculations.
 
-## 6. Acceptance and success
+## 6. Acceptance criteria
+- T1: 365 unique consecutive timestamps per access, 1,460 records including control; expected project/agent/granularity; views non-negative integer.
+- T2: 365 joined dates, difference = sum three channels−all-access exactly; count and magnitude of discrepancies documented; control never included in channel total.
+- T3: 12 monthly rows; 3 separate shares sum to 1 within 0.0001 (mobile_share combines web+app); Jan MoM null, subsequent (current−prior)/prior where prior>0.
+- T4: Annual shares sum to 1, weekdays/weekends 261/104 days per channel; monthly totals reconcile to annual counts.
+- T5: Five source daily values checked; priority channel and peak months reproducible, no user-count or conversion claim.
 
-T1 — 365 unique dates per access; expected 1,460 rows including control.
+Use [full acceptance criteria](project/ACCEPTANCE_CRITERIA.md), [assessment rubric](project/ASSESSMENT_RUBRIC.md) and validation log. Data ready, all D1–D6, correct checks, traceability and own Mettelo delivery repository are mandatory. Material errors block sign-off.
 
-T2 — All agent=user, project=en.wikipedia.org and granularity=daily; validate returned project label.
+## 7. Submit your work
+Create/use your assigned **private repository under the Mettelo GitHub organisation** (recommended naming pattern `MTL-SOLO-DA-098-<github-username>`, unless assigned another name). Never commit your solution to this master challenge. Accept invitation, select owner Mettelo, upload authored files, commit and tag `v1.0-mettelo-submission`. If organisation permission is missing, request provisioning. Submit exact URL, tag and final SHA using the designated Mettelo submission channel. Full [submission guide](submission/SUBMISSION_GUIDE.md) and [final submission template](submission/FINAL_SUBMISSION.md).
 
-T3 — No duplication of all-access in totals; flag control variance.
-
-T4 — Monthly shares sum to one subject to rounding; January MoM null.
-
-T5 — Five day or month checks; no unique-user or causality claim.
-
-Success means evidence is complete, traceable, repeatable and actionable. No target business improvement is assumed from historical data. Read [acceptance criteria](project/ACCEPTANCE_CRITERIA.md) and [assessment rubric](project/ASSESSMENT_RUBRIC.md).
-
-## 7. Where to work
-
-- [Getting started](project/GETTING_STARTED.md) and [local build](project/LOCAL_BUILD_GUIDE.md)
-- [Business context](project/BUSINESS_CONTEXT.md) and [project brief](project/PROJECT_BRIEF.md)
-- [Data sources](data/DATA_SOURCES.md), [download guide](data/DOWNLOAD_GUIDE.md), [source register](data/SOURCE_REGISTER.md)
-- [Deliverables](project/DELIVERABLES.md), [traceability](project/REQUIREMENTS_TRACEABILITY.md), [success metrics](project/SUCCESS_METRICS.md)
-- [Analysis](analysis/README.md), [outputs](outputs/README.md), [tests](tests/README.md)
-
-## 8. Submission
-
-Use your own authorised workspace/repository; preserve the original Mettelo brief. Complete [submission guide](submission/SUBMISSION_GUIDE.md) and [final submission](submission/FINAL_SUBMISSION.md). Do not share private data, raw restricted files or credentials. Credit Mettelo as the project brief and the original publisher as data source.
+## 8. Project navigation
+[Getting started](project/GETTING_STARTED.md) · [Project brief](project/PROJECT_BRIEF.md) · [Data download](data/DOWNLOAD_GUIDE.md) · [Analysis specification](project/ANALYSIS_SPECIFICATION.md) · [Deliverables](project/DELIVERABLES.md) · [Acceptance](project/ACCEPTANCE_CRITERIA.md) · [Submission](submission/SUBMISSION_GUIDE.md)

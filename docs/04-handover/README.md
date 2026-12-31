@@ -1,5 +1,5 @@
 # Handover
 
-Present the decision: Recommend a channel and specific periods for user-experience investigation backed by usage trends.
+Create recommendation.md here. Apply the project rule: Choose the highest annual verified channel share as the primary discovery candidate; note a materially changing or smaller channel if evidence justifies alternative. Identify top three months by total volume and weekday/weekend pattern; recommend two research questions and measurable future UX KPI (e.g. task completion, not derived from current pageviews).
 
-Include one-page executive summary, 2–3 evidence-based actions, owners, timeframes, follow-up KPI and data limitations. Explain how a successor reruns analysis.
+Each action gives actual result, denominator, comparator, linked chart/table, review owner, next step, time horizon, follow-up metric and evidence limitation. Do not invent findings or improvement targets.

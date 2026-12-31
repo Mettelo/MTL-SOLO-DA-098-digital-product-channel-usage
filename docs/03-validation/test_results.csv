@@ -1,6 +1,6 @@
 test_id,check,expected,actual,status,evidence,action
-T1,"365 unique dates per access; expected 1,460 rows including control.","Pass","","NOT_RUN","",""
-T2,"All agent=user, project=en.wikipedia.org and granularity=daily; validate returned project label.","Pass","","NOT_RUN","",""
-T3,"No duplication of all-access in totals; flag control variance.","Pass","","NOT_RUN","",""
-T4,"Monthly shares sum to one subject to rounding; January MoM null.","Pass","","NOT_RUN","",""
-T5,"Five day or month checks; no unique-user or causality claim.","Pass","","NOT_RUN","",""
+T1,"365 unique consecutive timestamps per access, 1,460 records including control; expected project/agent/granularity; views non-negative integer.","365 unique consecutive timestamps per access, 1,460 records including control; expected project/agent/granularity; views non-negative integer.","","NOT_RUN","",""
+T2,"365 joined dates, difference = sum three channels−all-access exactly; count and magnitude of discrepancies documented; control never included in channel total.","365 joined dates, difference = sum three channels−all-access exactly; count and magnitude of discrepancies documented; control never included in channel total.","","NOT_RUN","",""
+T3,"12 monthly rows; 3 separate shares sum to 1 within 0.0001 (mobile_share combines web+app); Jan MoM null, subsequent (current−prior)/prior where prior>0.","12 monthly rows; 3 separate shares sum to 1 within 0.0001 (mobile_share combines web+app); Jan MoM null, subsequent (current−prior)/prior where prior>0.","","NOT_RUN","",""
+T4,"Annual shares sum to 1, weekdays/weekends 261/104 days per channel; monthly totals reconcile to annual counts.","Annual shares sum to 1, weekdays/weekends 261/104 days per channel; monthly totals reconcile to annual counts.","","NOT_RUN","",""
+T5,"Five source daily values checked; priority channel and peak months reproducible, no user-count or conversion claim.","Five source daily values checked; priority channel and peak months reproducible, no user-count or conversion claim.","","NOT_RUN","",""

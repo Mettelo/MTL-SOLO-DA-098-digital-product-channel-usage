@@ -7,18 +7,12 @@
 - SQL: import a clean CSV into a local engine (DuckDB/SQLite); retain import steps, SQL file and exported results.
 
 ## Exact project workflow
-1. Expand JSON items, convert timestamp to date, validate four sets of 365 dates and non-negative counts.
-2. Join channel totals to all-access daily control; record any differences rather than forcing values.
-3. Aggregate by calendar month and channel; divide sum of channel views by sum of three channel views; compute month-on-month change with Jan null.
-4. Compare weekday vs weekend average daily volume, seasonal peaks and channel contribution.
-5. Recommend focus channel and research questions; distinguish traffic volume from unique users and impact.
+1. Download all four JSON files. Excel Power Query: Get Data > From JSON > items > To Table > expand access, timestamp, views; retain project/agent/granularity in quality staging, convert timestamp first eight digits YYYYMMDD to date.
+2. Append four tables, group by date/access then pivot access; derive channel_total and difference. Do not fill missing day with zero. Group verified data by YYYY-MM and derive channel shares from sum counts.
+3. Weekday: use WEEKDAY(date,2)<=5; average daily counts by channel and day_type. Calculate annual channel share from sums, not average of monthly ratios.
 
+**Scope**: English Wikipedia, daily user pageviews Jan–Dec 2025, desktop/mobile-web/mobile-app; all-access control; pageviews not people, retention or conversions.
 
+**Illustrative calculation:** Desktop 40, mobile web 50, app 10 = 100 views; mobile share 60%, not 60% of distinct users.
 
-**Expected cleaned grain:** one date × access channel. **Columns:** `date,access,views`. Save to `data/processed/clean_data.csv`.
-
-**Output columns:** `month,desktop_views,mobile_web_views,mobile_app_views,total_views,mobile_share,desktop_share,mobile_app_share,mom_total_change`. Save to `outputs/summary.csv`.
-
-**Worked example — not source data:** Desktop 40, mobile web 50, app 10 = 100 views; mobile share 60%, not 60% of distinct users.
-
-Use source documentation for definitions. Do not quietly drop rows: record exclusions and reasons. Avoid putting raw external data into your public repository unless redistribution is permitted.
+**Output contract:** [analysis specification](ANALYSIS_SPECIFICATION.md) and [deliverables](DELIVERABLES.md). Export exact required CSVs, not just screenshots. Record excluded rows, preserve source and rerun workflow.
